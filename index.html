@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2720%27 fill=%27%23dce8d8%27/%3E%3Ccircle cx=%2746%27 cy=%2718%27 r=%279%27 fill=%27%23f2d58a%27/%3E%3Cpath d=%27M32 51V29M32 39C17 39 13 29 13 18c13 0 19 8 19 21ZM32 31c0-12 7-19 19-21 2 12-5 21-19 21Z%27 fill=%27none%27 stroke=%27%2359745d%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Un día a la vez</title>
+<style>
+:root{--cream:#faf8f2;--paper:#fffefa;--sage:#e7ede2;--green:#7b927b;--deep:#48594a;--sun:#f3e3b2;--peach:#f5e8df;--blue:#e9eef4;--ink:#414a42;--muted:#858a80;--line:#ece9df;--shadow:0 8px 24px #455b4008}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:76px}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:15px;background:var(--sage);display:grid;place-items:center;color:var(--green)}h1{font-size:21px;margin:0;font-weight:700;letter-spacing:-.4px}.sub{font-size:12px;color:var(--muted);margin-top:2px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--paper);color:var(--deep);padding:10px 13px;border-radius:13px;font:inherit;font-size:14px;cursor:pointer}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn:active{transform:translateY(1px)}.hero{background:linear-gradient(120deg,#eef2e9,#fbf4df);border-radius:24px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#fff8d866;right:-28px;top:-35px}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700}.hero h2{margin:6px 0 3px;font-size:24px;letter-spacing:-.6px}.hero p{margin:0;color:#657466;font-size:14px}.stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}.stat{background:#ffffffb8;border:1px solid #ffffffb8;border-radius:15px;padding:10px 13px;min-width:100px}.stat strong{display:block;font-size:22px;color:var(--deep)}.stat span{font-size:12px;color:var(--muted)}.section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:var(--shadow)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section h3{margin:0;font-size:17px}.tag{font-size:12px;color:var(--green);background:var(--sage);padding:5px 9px;border-radius:999px}.fieldrow{display:flex;gap:10px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted);padding-left:2px}.entry{border-radius:12px}.input:focus,select:focus{outline:2px solid #d5dfd0;outline-offset:1px;border-color:#c5d2bf}.section-head{margin-bottom:15px}.phase-chip{padding:10px 13px}.history-day{background:#fffefb;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:7px 0}.entry:last-child{border-bottom:0}.input,select{min-width:0;border:1px solid var(--line);border-radius:12px;background:#fffefb;padding:11px 12px;color:var(--ink);font:inherit}.input{flex:1}.input[type=date]{flex:0 1 155px}.input[type=time]{flex:0 1 120px}.input.reason{flex:2 1 180px}.list{margin-top:13px}.entry{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #efeee6}.entry:last-child{border-bottom:0}.time{font-variant-numeric:tabular-nums;font-weight:650;color:var(--green)}.reason{font-size:14px}.delete{border:0;background:transparent;color:#9a9e91;font-size:20px;cursor:pointer;padding:3px 8px}.empty{color:var(--muted);font-size:14px;padding:12px 0}.daybar{display:flex;align-items:center;justify-content:space-between;gap:12px}.daybar .count{font-weight:700;color:var(--green)}.phase-list{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}.phase-chip{border:1px solid var(--line);border-radius:12px;padding:8px 11px;background:#fffefb;font-size:13px;cursor:pointer}.phase-chip.active{background:var(--sage);border-color:#c8d8c3;color:var(--deep)}.small{font-size:12px;color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}@media(min-width:600px){main{padding-top:30px}.hero{padding:25px}.section{padding:20px}}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:#fffdf7ee;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.tab-panel{display:none}.tab-panel.active{display:block}.bottomnav button.active{background:var(--sage);border-radius:12px}.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--green);background:transparent;border:0;text-decoration:none;font:inherit;font-size:11px;min-width:72px;cursor:pointer;padding:2px 8px}.bottomnav button span{font-size:20px;line-height:1.2}@media(min-width:700px){.bottomnav{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}\n/* Registro: fecha y acción en una fila estable */
+.register-date{display:grid!important;grid-template-columns:minmax(0,220px) max-content!important;align-items:end;justify-content:start;column-gap:10px;row-gap:0;margin:2px 0 18px;min-width:0}
+.date-control{display:flex;flex-direction:column;gap:6px;min-width:0;width:220px;max-width:220px}
+.date-control label{font-size:12px;color:var(--muted);padding-left:2px}
+.date-control .input{box-sizing:border-box;width:220px;max-width:100%;min-width:0;flex:none}
+.register-date #newDayBtn{white-space:nowrap;align-self:end;min-height:44px}
+.add-field{display:flex;flex-direction:column;gap:6px}
+.add-field label{font-size:12px;color:var(--muted);padding-left:2px}
+.add-cigar{background:#fbfaf5;border:1px solid #efede5;border-radius:17px;padding:14px}
+.add-fields{display:grid;grid-template-columns:110px 125px minmax(0,1fr);gap:12px}
+.add-field .input{width:100%;flex:none;background:var(--paper)}
+.add-field label span{opacity:.8}
+.add-cigar-btn{margin-top:12px;width:100%;min-height:43px}
+@media(max-width:420px){.add-fields{grid-template-columns:88px 112px minmax(0,1fr);gap:8px}.register-date{grid-template-columns:minmax(0,220px) max-content!important;gap:8px}.date-control{width:220px;max-width:100%}.date-control .input{width:100%;font-size:14px}}
+
+/* Override definitivo para la fila de fecha */
+.register-date{
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:flex-end !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+  width:100% !important;
+}
+.register-date .date-control{
+  display:flex !important;
+  flex:0 0 220px !important;
+  width:220px !important;
+  max-width:220px !important;
+  min-width:220px !important;
+}
+.register-date .date-control .input{
+  display:block !important;
+  flex:0 0 220px !important;
+  width:220px !important;
+  max-width:220px !important;
+  min-width:220px !important;
+}
+.register-date #newDayBtn{
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  white-space:nowrap !important;
+  align-self:flex-end !important;
+}
+@media(max-width:420px){
+  .register-date{gap:8px !important}
+  .register-date .date-control,
+  .register-date .date-control .input{
+    flex-basis:200px !important;
+    width:200px !important;
+    min-width:200px !important;
+    max-width:200px !important;
+  }
+}
+
+/* Corrección limpia de la fila de fecha: sin estiramiento vertical */
+.register-date{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:flex-end !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:2px 0 18px !important;
+}
+.register-date .date-control{
+  display:flex !important;
+  flex:0 1 220px !important;
+  flex-direction:column !important;
+  gap:6px !important;
+  width:220px !important;
+  min-width:0 !important;
+  max-width:220px !important;
+}
+.register-date .date-control .input{
+  display:block !important;
+  flex:0 0 48px !important;
+  width:100% !important;
+  height:48px !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  padding:10px 12px !important;
+}
+.register-date #newDayBtn{
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-height:48px !important;
+  height:48px !important;
+  align-items:center !important;
+  white-space:nowrap !important;
+}
+/* Mantener la paleta pastel original, sin acentuar los verdes */
+.btn.primary{background:#819581 !important;border-color:#819581 !important}
+.tag,.bottomnav button.active{background:#edf1e9 !important}
+@media(max-width:420px){
+  .register-date{gap:8px !important}
+  .register-date .date-control{flex:0 1 220px !important;width:220px !important;max-width:220px !important}
+  .register-date .date-control .input{flex:0 0 48px !important;height:48px !important}
+}
+
+.phase-card{background:#fffefa;border:1px solid #ece9df;border-radius:16px;padding:14px;min-width:0}
+.phase-card.active{border-color:#d6e0d0;background:#fcfdf9}
+.phase-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.phase-card-name{font:600 15px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--deep);background:transparent;border:0;padding:0;text-align:left;cursor:pointer}
+.phase-current{font-size:11px;color:#7b927b;background:#edf1e9;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.phase-note-wrap{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.phase-description-text{flex:1;min-width:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;padding:2px 0}
+.phase-description-text.empty{color:#a1a397;font-style:italic}
+.phase-note-edit{border:0;background:transparent;color:#7b927b;font:12px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:3px 0;cursor:pointer;white-space:nowrap}
+.phase-description{display:block;flex:1;min-width:0;width:100%;resize:vertical;min-height:54px;border:1px solid #efede5;border-radius:10px;background:#fbfaf6;padding:10px 11px;color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.phase-description::placeholder{color:#a1a397}
+.phase-meta{font-size:12px;color:var(--muted);margin-top:9px}
+
+.phase-card-name{cursor:default}
+.phase-select{margin-top:12px;width:100%;min-height:40px}
+.phase-select.selected{background:#edf1e9;color:#657b65;border-color:#e1e8dc}
+.phase-select:disabled{opacity:1;cursor:default}
+
+.history-phase{padding:14px 0 4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.history-phase-title{margin:0 0 5px;font-size:16px;font-weight:600;color:var(--deep)}
+.history-summary{font-size:12px;color:var(--muted);line-height:1.5}
+.history-note{margin:9px 0 12px;color:var(--ink);font-size:14px;line-height:1.5;white-space:pre-wrap}
+.history-empty{font-size:13px;color:var(--muted)}
+.history-day{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:0}
+.history-day-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;cursor:pointer;list-style:none;font-size:14px;text-transform:capitalize}
+.history-day-summary::-webkit-details-marker{display:none}
+.history-count{color:var(--green);font-size:12px;white-space:nowrap}
+.history-entry-list{padding:0 8px 8px}
+.history-entry{display:flex;gap:14px;padding:7px 0;font-size:13px;line-height:1.4}
+.history-entry-time{color:var(--muted);min-width:42px}
+.history-entry-reason{color:var(--ink);overflow-wrap:anywhere}
+.history-open{border:0;background:transparent;color:var(--green);font:13px system-ui;padding:8px 8px 12px;cursor:pointer}
+
+/* Ajustes suaves de espaciado y jerarquía visual */
+.section{padding:18px;margin:16px 0}
+.section-head{margin-bottom:15px}
+.btn{border-radius:14px;transition:background .15s ease,border-color .15s ease}
+.btn.primary{box-shadow:0 2px 5px #48594a12}
+.history-phase{padding:16px 0 7px;margin-bottom:14px}
+.history-day{border-top:1px solid #e6e8df}
+.history-day-summary{padding:15px 3px}
+.history-count{background:var(--sage);border-radius:999px;padding:4px 9px}
+.history-open{padding:9px 10px 13px}
+@media(max-width:420px){.section{padding:15px;border-radius:18px}.history-day-summary{font-size:13px;gap:8px}.history-count{font-size:11px}}
+
+ .splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;background:var(--cream);opacity:1;transition:opacity .45s ease;overflow:hidden}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-inner{width:min(100%,340px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;animation:splash-arrive .7s ease both}
+.splash-mark{width:62px;height:62px;border-radius:22px;background:var(--sage);display:grid;place-items:center;color:var(--green);box-shadow:0 0 0 9px #dce5d733;animation:splash-breathe 2.4s ease-in-out infinite}
+.splash-title{font-size:21px;font-weight:650;letter-spacing:-.3px;color:var(--deep)}
+.splash-kicker{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+.splash-phrase{font-size:19px;line-height:1.45;font-weight:550;letter-spacing:-.25px;color:var(--deep);min-height:84px;display:flex;align-items:center;justify-content:center}
+.splash-track{height:3px;width:112px;border-radius:9px;background:#dce5d7;overflow:hidden}
+.splash-track span{display:block;width:40%;height:100%;border-radius:9px;background:var(--green);animation:splash-progress 1.5s ease-in-out infinite}
+.splash-foot{font-size:12px;color:var(--muted);letter-spacing:.2px}
+@keyframes splash-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes splash-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes splash-progress{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media(prefers-reduced-motion:reduce){.splash,.splash-inner,.splash-mark,.splash-track span{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash" role="status" aria-label="Abriendo Un día a la vez">
+ <div class="splash-inner">
+  <div class="splash-kicker">Un momento para ti</div>
+  <div class="splash-mark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 14c-5 0-7-3-7-7 5 0 7 3 7 7Z"/><path d="M12 11c0-4 2-6 6-7 1 4-1 7-6 7Z"/></svg></div>
+  <div class="splash-title">Un día a la vez</div>
+  <div class="splash-phrase" id="splashPhrase">Cada cigarrillo que no compras se queda de tu lado.</div>
+  <div class="splash-track" aria-hidden="true"><span></span></div>
+  <div class="splash-foot">Preparando tu espacio</div>
+ </div>
+</div>
+<main>
+<header class="top">
+ <div class="brand"><div class="mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M12 14c-5 0-7-3-7-7 5 0 7 3 7 7Z"/><path d="M12 11c0-4 2-6 6-7 1 4-1 7-6 7Z"/></svg></div><div><h1>Un día a la vez</h1><div class="sub">Tu registro, a tu ritmo</div></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Guardar</button><button class="btn" id="importBtn">Importar</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+</header>
+<section class="hero">
+ <div class="eyebrow" id="phaseEyebrow">Fase actual</div>
+ <h2 id="phaseTitle">Registro inicial</h2>
+ <p id="phaseNote">Observando mis hábitos, sin cambiar nada por ahora.</p>
+ <div class="stats"><div class="stat"><strong id="todayTotal">0</strong><span>hoy</span></div><div class="stat"><strong id="phaseTotal">0</strong><span>en esta fase</span></div></div>
+</section>
+<section class="section tab-panel" id="panel-phases" data-panel="phases">
+ <div class="section-head"><h3>Fases</h3><button class="btn primary" id="newPhaseBtn">＋ Nueva fase</button></div>
+ <div class="phase-list" id="phaseList"></div>
+ <div class="small" style="margin-top:10px">Cada fase conserva sus propios días y registros.</div>
+</section>
+<section class="section tab-panel" id="panel-register" data-panel="register">
+ <div class="section-head"><h3 id="dayHeading">Día de registro</h3><span class="tag" id="dayCount">0 cigarrillos</span></div>
+ <div class="register-date">
+  <div class="date-control"><label for="dayDate">Día</label><input class="input" type="date" id="dayDate"></div>
+  <button class="btn" id="newDayBtn">＋ Otro día</button>
+ </div>
+ <div class="add-cigar">
+  <div class="add-fields">
+   <div class="add-field time-field"><label for="cigTime">Hora</label><input class="input" type="time" id="cigTime" aria-label="Hora"></div>
+   <div class="add-field reason-field"><label for="cigReason">Motivo</label><input class="input" id="cigReason" placeholder="Escribe el motivo" aria-label="Motivo" required></div>
+   <div class="add-field urge-field"><label for="cigUrge">Ganas (1–5)</label><select class="input" id="cigUrge" aria-label="Intensidad de las ganas de fumar" required><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+  </div>
+  <button class="btn primary add-cigar-btn" id="addBtn">＋ Añadir cigarrillo</button>
+ </div>
+ <div class="list" id="entries"></div>
+ <div class="footer"><span class="small">Los cambios se guardan en este navegador.</span><button class="btn" id="deleteDayBtn">Borrar este día</button></div>
+</section>
+<section class="section tab-panel" id="panel-history" data-panel="history">
+ <div class="section-head"><h3>Historial</h3><span class="tag">Todas las fases</span></div>
+ <div id="historyContent"></div>
+</section>
+</main>
+<nav class="bottomnav" aria-label="Pestañas"><button type="button" data-tab="phases"><span>◌</span>Fases</button><button type="button" data-tab="register"><span>＋</span>Registro</button><button type="button" data-tab="history"><span>☷</span>Historial</button></nav>
+<script>
+const KEY='un-dia-a-la-vez-v1';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let data;
+function fresh(){const id=crypto.randomUUID?crypto.randomUUID():String(Date.now());return {active:id,phases:[{id,name:'Registro inicial',note:'Observando mis hábitos, sin cambiar nada por ahora.',days:{[today()]:[]}}]}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.phases)&&x.phases.length)return x}catch(e){}return fresh()}
+data=load();
+const $=id=>document.getElementById(id);
+function phase(){return data.phases.find(p=>p.id===data.active)||data.phases[0]}
+function day(){return $('dayDate').value||today()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function ensureDay(p=phase(),date=day()){if(!p.days[date])p.days[date]=[];return p.days[date]}
+function render(){
+ const p=phase(); if(!p.days[day()])p.days[day()]=[];
+ $('phaseTitle').textContent=p.name;$('phaseNote').textContent=p.note||'';
+ $('phaseList').innerHTML='';
+ data.phases.forEach(ph=>{
+  const card=document.createElement('article');card.className='phase-card'+(ph.id===p.id?' active':'');
+  const top=document.createElement('div');top.className='phase-card-top';
+  const name=document.createElement('div');name.className='phase-card-name';name.textContent=ph.name;
+  const marker=document.createElement('span');marker.className='phase-current';marker.textContent=ph.id===p.id?'Actual':'';
+  top.append(name,marker);
+  const noteWrap=document.createElement('div');noteWrap.className='phase-note-wrap';
+  const noteText=document.createElement('div');noteText.className='phase-description-text';noteText.textContent=ph.note||'Añadir una nota…';if(!ph.note)noteText.classList.add('empty');
+  const edit=document.createElement('button');edit.type='button';edit.className='phase-note-edit';edit.textContent='Editar nota';edit.setAttribute('aria-label','Editar descripción de '+ph.name);
+  noteWrap.append(noteText,edit);
+  edit.onclick=()=>{
+   const editor=document.createElement('textarea');editor.className='phase-description';editor.rows=2;editor.placeholder='Añadir una nota…';editor.value=ph.note||'';editor.setAttribute('aria-label','Descripción de '+ph.name);
+   const done=document.createElement('button');done.type='button';done.className='phase-note-edit';done.textContent='Listo';
+   editor.addEventListener('input',()=>{ph.note=editor.value;save();if(ph.id===p.id)$('phaseNote').textContent=ph.note});
+   done.onclick=()=>render();
+   noteWrap.replaceChildren(editor,done);editor.focus();
+  };
+  const total=Object.values(ph.days).reduce((n,a)=>n+a.length,0);
+  const meta=document.createElement('div');meta.className='phase-meta';meta.textContent=Object.keys(ph.days).length+' día(s) · '+total+' cigarrillo(s) registrado(s)';
+  const action=document.createElement('button');action.type='button';action.className='btn phase-select'+(ph.id===p.id?' selected':'');action.textContent=ph.id===p.id?'Fase actual':'Estoy en esta fase';
+  action.disabled=ph.id===p.id;
+  action.onclick=()=>{data.active=ph.id;const dates=Object.keys(ph.days).sort();$('dayDate').value=dates[dates.length-1]||today();save();render()};
+  card.append(top,noteWrap,meta,action);$('phaseList').append(card);
+ });
+ const total=Object.values(p.days).reduce((n,a)=>n+a.length,0);$('phaseTotal').textContent=total;
+ $('todayTotal').textContent=ensureDay(p).length;
+ $('dayCount').textContent=ensureDay(p).length+' cigarrillo'+(ensureDay(p).length===1?'':'s');
+ $('dayHeading').textContent=new Date(day()+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ $('entries').innerHTML='';const entries=ensureDay(p);
+ if(!entries.length){const e=document.createElement('div');e.className='empty';e.textContent='Todavía no hay registros para este día.';$('entries').append(e)}
+ entries.forEach((entry,i)=>{const row=document.createElement('div');row.className='entry';const t=document.createElement('div');t.className='time';t.textContent=entry.time||'—';const r=document.createElement('div');r.className='reason';r.textContent=(entry.reason||'Sin motivo anotado')+' · Ganas: '+(entry.urge||'—')+'/5';const del=document.createElement('button');del.className='delete';del.setAttribute('aria-label','Eliminar registro');del.textContent='×';del.onclick=()=>{entries.splice(i,1);save();render()};row.append(t,r,del);$('entries').append(row)});
+}
+$('dayDate').value=today();
+$('dayDate').addEventListener('change',()=>{ensureDay();save();render()});
+$('addBtn').onclick=()=>{const urge=$('cigUrge').value;const reason=$('cigReason').value.trim();if(!reason){$('cigReason').focus();return}if(!urge){$('cigUrge').focus();return}const time=$('cigTime').value||new Date().toTimeString().slice(0,5);ensureDay().push({time,reason,urge:Number(urge)});$('cigReason').value='';$('cigUrge').value='';save();render()};
+$('cigReason').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});$('cigUrge').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
+$('newDayBtn').onclick=()=>{const d=new Date(day()+'T12:00:00');d.setDate(d.getDate()+1);const v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('dayDate').value=v;ensureDay(phase(),v);save();render()};
+$('newPhaseBtn').onclick=()=>{const name=prompt('Nombre de la nueva fase:');if(!name||!name.trim())return;const note=prompt('Nota u objetivo (opcional):')||'';const id=crypto.randomUUID?crypto.randomUUID():String(Date.now());data.phases.push({id,name:name.trim(),note,days:{[today()]:[]}});data.active=id;$('dayDate').value=today();save();render()};
+$('deleteDayBtn').onclick=()=>{if(!confirm('¿Borrar todos los registros de este día?'))return;delete phase().days[day()];phase().days[today()]??=[];$('dayDate').value=today();save();render()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='registro-cigarrillos-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('importBtn').onclick=()=>$('importFile').click();
+function validBackup(x){
+ if(!x||!Array.isArray(x.phases)||!x.phases.length)return false;
+ const ids=new Set();
+ for(const p of x.phases){
+  if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||!p.days||typeof p.days!=='object'||Array.isArray(p.days))return false;
+  ids.add(p.id);
+  for(const [date,entries] of Object.entries(p.days)){
+   if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||!Array.isArray(entries))return false;
+   for(const entry of entries){
+    if(!entry||typeof entry!=='object'||typeof entry.time!=='string'||!/^\\d{2}:\\d{2}$/.test(entry.time)||typeof entry.reason!=='string'||!entry.reason.trim()||!Number.isInteger(Number(entry.urge))||Number(entry.urge)<1||Number(entry.urge)>5)return false;
+   }
+  }
+ }
+ return typeof x.active==='string'&&ids.has(x.active);
+}
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!validBackup(x))throw Error();if(confirm('¿Importar esta copia? Se reemplazará el registro actual.')){data=x;save();$('dayDate').value=today();render()}}catch(err){alert('No se pudo leer esa copia o sus datos no son válidos. Tu registro actual no se ha cambiado.')}e.target.value=''};
+function showTab(name){
+ document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===name));
+ document.querySelectorAll('.bottomnav button').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===name));
+ if(name==='history') renderHistory();
+}
+document.querySelectorAll('.bottomnav button').forEach(btn=>btn.addEventListener('click',()=>showTab(btn.dataset.tab)));
+function renderHistory(){
+ const root=$('historyContent');root.innerHTML='';
+ data.phases.forEach(ph=>{
+  const dates=Object.keys(ph.days).sort().reverse();
+  const total=dates.reduce((sum,date)=>sum+(ph.days[date]||[]).length,0);
+  const section=document.createElement('section');section.className='history-phase';
+  const heading=document.createElement('h4');heading.textContent=ph.name;heading.className='history-phase-title';section.append(heading);
+  const summary=document.createElement('div');summary.className='history-summary';
+  const daysLabel=dates.length===1?'1 día registrado':`${dates.length} días registrados`;
+  const avg=dates.length?(total/dates.length).toLocaleString('es-ES',{maximumFractionDigits:1}):'0';
+  summary.textContent=`${daysLabel} · ${total} cigarrillos · ${avg} de media por día`;section.append(summary);
+  if(ph.note){const note=document.createElement('p');note.className='history-note';note.textContent=ph.note;section.append(note)}
+  if(!dates.length){const empty=document.createElement('p');empty.className='history-empty';empty.textContent='Todavía no hay días registrados.';section.append(empty)}
+  dates.forEach(date=>{
+   const entries=ph.days[date]||[];
+   const details=document.createElement('details');details.className='history-day';
+   const summaryEl=document.createElement('summary');summaryEl.className='history-day-summary';
+   const dateLabel=document.createElement('span');dateLabel.textContent=new Date(date+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+   const count=document.createElement('span');count.className='history-count';count.textContent=`${entries.length} ${entries.length===1?'cigarrillo':'cigarrillos'}`;
+   summaryEl.append(dateLabel,count);details.append(summaryEl);
+   if(entries.length){const list=document.createElement('div');list.className='history-entry-list';entries.forEach(entry=>{
+    const row=document.createElement('div');row.className='history-entry';
+    const time=document.createElement('span');time.className='history-entry-time';time.textContent=entry.time||'—';
+    const reason=document.createElement('span');reason.className='history-entry-reason';reason.textContent=entry.reason||'Sin motivo anotado';
+    row.append(time,reason);list.append(row);
+   });details.append(list)}
+   const view=document.createElement('button');view.type='button';view.className='history-open';view.textContent='Abrir registro de este día';view.onclick=()=>{data.active=ph.id;$('dayDate').value=date;save();render();showTab('register')};details.append(view);
+   section.append(details);
+  });
+  root.append(section);
+ });
+}
+
+render();
+showTab('register');
+const splashPhrases=[
+ 'Menos riesgo de infarto. Más vida para vivirla.',
+ 'Que tu dinero deje de convertirse en humo.',
+ 'Las ganas vienen; no mandan.',
+ 'Que el cigarrillo deje de decidir cuándo haces una pausa.',
+ 'Cada cigarrillo que no compras se queda de tu lado.',
+ 'Un mal rato no tiene por qué acabar en un cigarrillo.',
+ 'Dejar de fumar reduce el riesgo de varias enfermedades.',
+ 'Que el café vuelva a ser café, no la señal de encender uno.',
+ 'No tienes que ganar todo el día. Solo atravesar esta gana.',
+ 'Dejarlo beneficia a tu salud, aunque lleves muchos años fumando.',
+ 'Una pausa es tuya. No necesita humo.',
+ 'Un tropiezo no borra el camino recorrido.'
+];
+const splashPhrase=document.getElementById('splashPhrase');
+if(splashPhrase)splashPhrase.textContent=splashPhrases[Math.floor(Math.random()*splashPhrases.length)];
+const splashReadTime=Math.min(6000,Math.max(3500,splashPhrase?splashPhrase.textContent.trim().split(/\s+/).length*430:3500));
+window.setTimeout(()=>{const splash=document.getElementById('splash');if(splash){splash.classList.add('hide');window.setTimeout(()=>splash.remove(),480)}},splashReadTime);
+</script>
+</body></html>
+<style>
+/* Ajustes de distribución para móvil */
+.actions{display:flex;flex-wrap:nowrap;gap:8px;min-width:0}
+.actions .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:10px 9px;text-align:center}
+.add-fields{grid-template-columns:100px minmax(0,1fr) 88px;gap:10px}
+.add-field{min-width:0}
+.add-field .input{min-width:0}
+@media(max-width:420px){
+ .add-fields{grid-template-columns:82px minmax(0,1fr) 76px;gap:7px}
+ .actions .btn{font-size:12px;padding:9px 6px}
+}
+</style>
